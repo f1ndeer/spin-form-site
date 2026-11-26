@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Анкета кандидата — «4 ШТУРМОВАЯ МПФК»</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Левый плавающий блок с крутящимся фото (квадрат 6x6 см / сетка 6x6) -->
+  <aside class="side-spinner left-spinner" id="left-spinner-box" title="Нажми, чтобы раскрутить сильнее!">
+    <div class="spinner-frame">
+      <img src="assets/photo1.jpg" alt="Фото 1" class="spinning-photo" id="spin-img-left" />
+      <div class="mini-grid-6x6" id="mini-grid-left"></div>
+    </div>
+    <div class="spinner-caption">
+      <span class="caption-title">КОМАНДИР // 6×6</span>
+      <span class="caption-speed" id="speed-left">1.0x</span>
+    </div>
+  </aside>
+
+  <!-- Правый плавающий блок с крутящимся фото -->
+  <aside class="side-spinner right-spinner" id="right-spinner-box" title="Нажми, чтобы раскрутить сильнее!">
+    <div class="spinner-frame">
+      <img src="assets/photo2.png" alt="Фото 2" class="spinning-photo" id="spin-img-right" />
+      <div class="mini-grid-6x6" id="mini-grid-right"></div>
+    </div>
+    <div class="spinner-caption">
+      <span class="caption-title">КОМИССИЯ // 6×6</span>
+      <span class="caption-speed" id="speed-right">1.0x</span>
+    </div>
+  </aside>
+
+  <!-- Верхняя панель управления вращением -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="speed-indicator">
+        <span class="dot"></span>
+        <span>Скорость вращения фото: <strong id="top-speed-val">1.0x</strong> (<span id="top-rpm-val">12</span> об/мин)</span>
+      </div>
+      <div class="top-controls">
+        <button type="button" class="btn-small" id="toggle-grid-btn" title="Переключить между цельным фото 6×6 и мозаикой 6×6">
+          Режим: Фото 6×6
+        </button>
+        <button type="button" class="btn-small btn-accent" id="boost-now-btn">
+          ⚡ Ускорить (+1x)
+        </button>
+        <button type="button" class="btn-small" id="reset-speed-btn">
+          Сброс
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Основной документ анкеты -->
+  <main class="document-wrapper">
+    <form id="candidate-form" class="dossier-card" autocomplete="off">
+      <!-- Шапка документа -->
+      <header class="dossier-header">
+        <div class="doc-meta">ФОРМА № 4-МПФК // СЕКРЕТНОСТЬ: УСЛОВНАЯ</div>
+        <h1>АНКЕТА-КАНДИДАТА</h1>
+        <p class="unit-subtitle">на вступление в элитное подразделение <span>«4 ШТУРМОВАЯ МПФК»</span></p>
+        <p class="doc-disclaimer">Официально несерьёзный документ. Заполнять честно, но с чувством юмора.</p>
+      </header>
+
+      <!-- Раздел 1 -->
+      <section class="form-section">
+        <div class="section-title">
+          <span class="section-num">01</span>
+          <h2>Личные данные бойца</h2>
+        </div>
+        <div class="fields-grid two-cols">
+          <div class="field">
+            <label for="fio">ФИО / как к вам обращаться</label>
+            <input type="text" id="fio" name="fio" placeholder="Например: Иван / Ваня" required />
+          </div>
+          <div class="field">
+            <label for="callsign">Позывной (желательно звучный)</label>
+            <input type="text" id="callsign" name="callsign" placeholder="Например: Ночной Пельмень" required />
+          </div>
+          <div class="field">
+            <label for="age">Возраст (можно указать моральный)</label>
+            <input type="text" id="age" name="age" placeholder="По паспорту 20, в душе 78" />
+          </div>
+          <div class="field">
+            <label for="city">Город / место базирования</label>
+            <input type="text" id="city" name="city" placeholder="Диванный гарнизон" />
+          </div>
+          <div class="field full-width">
+            <label for="catchphrase">Любимая фраза, по которой вас узнают</label>
+            <input type="text" id="catchphrase" name="catchphrase" placeholder="«Ща, буквально через 5 минут буду...»" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Раздел 2 -->
+      <section class="form-section">
+        <div class="section-title">
+          <span class="section-num">02</span>
+          <h2>Профессиональные навыки</h2>
+        </div>
+        <div class="fields-grid two-cols">
+          <div class="field">
+            <label for="specialization">Главная специализация в группе</label>
+            <input type="text" id="specialization" name="specialization" placeholder="Старший специалист по киданию рилсов" />
+          </div>
+          <div class="field">
+            <label for="msg_per_min">Сколько сообщений в минуту способны отправлять</label>
+            <input type="text" id="msg_per_min" name="msg_per_min" placeholder="До 45, если спор про шаурму" />
+          </div>
+          <div class="field full-width">
+            <label for="skills">Какие навыки прокачаны? (мемы, тактика, поддержка, хаос и т. п.)</label>
+            <input type="text" id="skills" name="skills" placeholder="Мемы 10/10, хаос 12/10, тактическое молчание" />
+          </div>
+          <div class="field">
+            <label for="sarcasm">Уровень владения сарказмом (1–10): <strong id="sarcasm-val">8</strong>/10</label>
+            <div class="range-wrap">
+              <span>1</span>
+              <input type="range" id="sarcasm" name="sarcasm" min="1" max="10" value="8" />
+              <span>10</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="meme_exp">Опыт участия в важных обсуждениях, которые закончились мемом</label>
+            <input type="text" id="meme_exp" name="meme_exp" placeholder="Ежедневный стаж с 2019 года" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Раздел 3 -->
+      <section class="form-section">
+        <div class="section-title">
+          <span class="section-num">03</span>
+          <h2>Проверка на пригодность</h2>
+        </div>
+        <div class="fields-grid">
+          <div class="field">
+            <label for="q_300_msgs">Что будете делать, если в чате 300 непрочитанных сообщений?</label>
+            <textarea id="q_300_msgs" name="q_300_msgs" rows="2" placeholder="Нажму кнопку «прокрутить вниз» и спрошу: а чё тут было?"></textarea>
+          </div>
+          <div class="field">
+            <label for="q_question_5h">Как поступите, если кто-то напишет «есть вопрос» и пропадёт на 5 часов?</label>
+            <textarea id="q_question_5h" name="q_question_5h" rows="2" placeholder="Отвечу «есть ответ» и пропаду на 3 дня"></textarea>
+          </div>
+          <div class="field">
+            <label for="q_voice_7m">Ваш план действий при внезапном нашествии голосовых на 7 минут:</label>
+            <textarea id="q_voice_7m" name="q_voice_7m" rows="2" placeholder="Включу на 2x или кину стикер «слушать я это, конечно, не буду»"></textarea>
+          </div>
+          <div class="field">
+            <label for="q_secret_meme">Сможете ли хранить секрет, если он уже стал мемом?</label>
+            <textarea id="q_secret_meme" name="q_secret_meme" rows="2" placeholder="Секрет умрёт со мной, а вот мем скину в общий чат"></textarea>
+          </div>
+          <div class="field">
+            <label for="q_why_you">Почему именно вас должны принять, а не очередного подозрительного типа?</label>
+            <textarea id="q_why_you" name="q_why_you" rows="2" placeholder="Потому что я проверенный подозрительный тип"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Раздел 4 -->
+      <section class="form-section">
+        <div class="section-title">
+          <span class="section-num">04</span>
+          <h2>Характеристика кандидата</h2>
+        </div>
+        <div class="fields-grid two-cols">
+          <div class="field">
+            <label for="strengths">Сильные стороны</label>
+            <input type="text" id="strengths" name="strengths" placeholder="Стрессоустойчивость, отличный вкус на стикеры" />
+          </div>
+          <div class="field">
+            <label for="weaknesses">Слабые стороны (не пишите «идеален», мы проверим)</label>
+            <input type="text" id="weaknesses" name="weaknesses" placeholder="Не могу пройти мимо срача в комментариях" />
+          </div>
+          <div class="field">
+            <label for="useless_talent">Главный талант, который никак не пригодится, но впечатляет</label>
+            <input type="text" id="useless_talent" name="useless_talent" placeholder="Угадываю песню по первой секунде тишины" />
+          </div>
+          <div class="field">
+            <label for="contribution">Что вы приносите в коллектив кроме проблем и уведомлений</label>
+            <input type="text" id="contribution" name="contribution" placeholder="Уютную токсичность и моральную поддержку" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Раздел 5 -->
+      <section class="form-section oath-section">
+        <div class="section-title">
+          <span class="section-num">05</span>
+          <h2>Торжественная клятва</h2>
+        </div>
+        <blockquote class="oath-box">
+          «Я, нижеподписавшийся(аяся), обещаю: не теряться без предупреждения, уважать участников, поддерживать атмосферу, не начинать войну из-за одной реакции и помнить, что это всё-таки чат (насколько это возможно).»
+        </blockquote>
+        <div class="fields-grid two-cols">
+          <div class="field">
+            <label for="signature">Подпись кандидата</label>
+            <input type="text" id="signature" name="signature" class="signature-input" placeholder="Личная роспись / крестик" required />
+          </div>
+          <div class="field">
+            <label for="apply_date">Дата подачи заявки</label>
+            <input type="date" id="apply_date" name="apply_date" required />
+          </div>
+        </div>
+      </section>
+
+      <!-- Раздел 6 -->
+      <section class="form-section commission-section">
+        <div class="section-title">
+          <span class="section-num">06</span>
+          <h2>Для комиссии</h2>
+        </div>
+
+        <div class="verdict-options">
+          <span class="verdict-label">Вердикт комиссии:</span>
+          <label class="radio-card">
+            <input type="radio" name="verdict" value="Принят(а)" checked />
+            <span class="custom-check"></span>
+            <span>Принят(а)</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="verdict" value="На испытательном сроке" />
+            <span class="custom-check"></span>
+            <span>На испытательном сроке</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="verdict" value="Отправлен(а) за справкой о чувстве юмора" />
+            <span class="custom-check"></span>
+            <span>Отправлен(а) за справкой о чувстве юмора</span>
+          </label>
+        </div>
+
+        <div class="fields-grid two-cols">
+          <div class="field">
+            <label for="verdict_note">Комментарий к вердикту</label>
+            <input type="text" id="verdict_note" name="verdict_note" placeholder="Особые отметки комиссии" />
+          </div>
+          <div class="field">
+            <label for="assigned_callsign">Выданный позывной</label>
+            <input type="text" id="assigned_callsign" name="assigned_callsign" placeholder="Присваивается штабом" />
+          </div>
+          <div class="field full-width">
+            <label for="decision_reason">Причина решения</label>
+            <input type="text" id="decision_reason" name="decision_reason" placeholder="Например: слишком хорош, чтобы оставлять без присмотра" />
+          </div>
+        </div>
+
+        <!-- Штамп и подвал документа -->
+        <div class="stamp-footer">
+          <div class="legal-note">
+            Документ не имеет юридической силы, зато имеет огромную важность для самооценки.
+          </div>
+          <div class="stamp-box" id="stamp-box">
+            <span class="stamp-title">ШТАМП КОМИССИИ</span>
+            <span class="stamp-main">«ОДОБРЕНО (ВОЗМОЖНО)»</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Кнопки отправки -->
+      <div class="form-actions">
+        <button type="submit" class="btn-primary" id="submit-btn">
+          <span>Отправить анкету и ускорить фото</span>
+          <span class="btn-badge" id="submit-counter-badge">Отправок: 0</span>
+        </button>
+        <button type="button" class="btn-secondary" id="print-btn" title="Распечатать или сохранить в PDF">
+          🖨️ Печать / PDF
+        </button>
+      </div>
+    </form>
+
+    <!-- Список отправленных анкет -->
+    <section class="submissions-panel" id="submissions-panel" hidden>
+      <h3>Отправленные анкеты в штаб «4 ШТУРМОВАЯ МПФК»</h3>
+      <div class="submissions-list" id="submissions-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
